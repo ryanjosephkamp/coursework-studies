@@ -198,7 +198,7 @@ p { margin: 0 0 0.85em; }
 .foot nav a { text-decoration: none; padding: 6px 0; }
 .foot .fine { margin: 0; font-size: 0.86rem; color: var(--ink-2); }
 
-/* Ryan's credit row (from constitutions/templates/site-footer), in the book's inks */
+/* The credit row, in the book's inks */
 .site-credit { --credit-ink: var(--ink); --credit-muted: var(--ink-2); --credit-line: var(--rule-2); --credit-accent: var(--rubric); --credit-heart: var(--rubric); --credit-hover: rgba(var(--shade), 0.08); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .site-credit-made { margin: 0; color: var(--credit-ink); font-weight: 700; }
 .site-credit-made a { color: inherit; text-decoration: underline; text-decoration-color: var(--credit-accent); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }

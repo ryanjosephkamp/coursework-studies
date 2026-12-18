@@ -1,4 +1,4 @@
-# The front door to Ryan Kamp's course books: one entry per course. Text here is draft text for Ryan to rewrite.
+# The front door to Ryan Kamp's course books: one entry per course.
 #
 # To add a course, add one [[courses]] entry (copy one below). tools/book_contents.py prints its
 # [[courses.studies]] blocks from the book's own contents page. Then run `python3 build.py`.
@@ -12,9 +12,9 @@ description = "Ryan Kamp's course books from his graduate courses at the Univers
 how_to = "Tap a spine to find its course. The tabs on the right go from course to course, and each book opens on its own contents."
 site_url = "https://ryanjosephkamp.github.io/coursework-studies/"
 # the hub's own repository, linked in the footer once it exists (empty: no link)
-repo_url = ""
+repo_url = "https://github.com/ryanjosephkamp/coursework-studies"
 # true writes noindex, nofollow on the page; false when the hub is announced
-preview = true
+preview = false
 
 [[courses]]
 id = "deep-learning"
@@ -116,7 +116,7 @@ id = "generative-ai"
 code = "CS 6078"
 name = "Generative AI"
 season = "Spring 2026"
-covered = "Twelve projects across generative models: autoencoders and VAEs, diffusion and Stable Diffusion, text-to-audio and speech, CLIP and IP-Adapter, a small GPT, and retrieval-augmented generation."
+covered = "Twelve studies from the course's assignments: autoencoders and VAEs, diffusion and Stable Diffusion, text-to-audio and speech, CLIP and IP-Adapter, a small GPT, and retrieval-augmented generation."
 book = "Generative AI Studies"
 book_url = "https://ryanjosephkamp.github.io/generative-ai-studies/"
 repo_url = "https://github.com/ryanjosephkamp/generative-ai-studies"
