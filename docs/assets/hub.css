@@ -1,0 +1,241 @@
+/* The front door to the course books, printed like the Deep Learning book: an old science book in one ink and a
+   red second ink, with a day printing and a night printing. Each book on the shelf keeps its own printing, face,
+   and inks. Fonts are under the SIL Open Font License (assets/fonts/OFL-*.txt). */
+@font-face { font-family: "Old Standard"; src: url("fonts/old-standard-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Old Standard"; src: url("fonts/old-standard-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Old Standard"; src: url("fonts/old-standard-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gravitas One"; src: url("fonts/gravitas-one.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Reenie Beanie"; src: url("fonts/reenie-beanie.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+/* the other books' title faces, for their spines and cards only */
+@font-face { font-family: "Monograph Display"; src: url("fonts/cm-extra.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Specimen Display"; src: url("fonts/bricolage-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #f2ebdc;
+  --paper-2: #e8dfcc;
+  --ink: #1b1714;
+  --ink-2: #594f43;
+  --rule: rgba(27, 23, 20, 0.22);
+  --rule-2: rgba(27, 23, 20, 0.5);
+  --rubric: #b8321a;
+  --pencil: #5d5d66;
+  --shade: 44, 30, 18;
+  --plank: #6b5a45;
+  --serif: "Old Standard", "Iowan Old Style", Georgia, serif;
+  --fat: "Gravitas One", "Old Standard", Georgia, serif;
+  --hand: "Reenie Beanie", "Bradley Hand", cursive;
+  --gutter: clamp(16px, 5vw, 64px);
+  --measure: 36rem;
+  --wide: min(66rem, 92vw);
+  --accent-ink: var(--rubric);
+  --night: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --paper: #121417; --paper-2: #1c1f24; --ink: #ece5d6; --ink-2: #b3ab9b; --rule: rgba(236, 229, 214, 0.2); --rule-2: rgba(236, 229, 214, 0.45); --rubric: #ff7a52; --pencil: #b0b0b8; --shade: 0, 0, 0; --plank: #3a342c; --night: 1; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --paper: #121417; --paper-2: #1c1f24; --ink: #ece5d6; --ink-2: #b3ab9b; --rule: rgba(236, 229, 214, 0.2); --rule-2: rgba(236, 229, 214, 0.45); --rubric: #ff7a52; --pencil: #b0b0b8; --shade: 0, 0, 0; --plank: #3a342c; --night: 1; }
+
+*, *::before, *::after { box-sizing: border-box; }
+@media (min-width: 1024px) { html { font-size: 112%; } :root { --measure: 34rem; } }
+@media (min-width: 1440px) { html { font-size: 118%; } }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 64px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--serif);
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding-right: var(--ti-pad);
+}
+/* The sheet: a few fibers. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.45; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .35 0 0 0 .32 -.08'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] body::before { mix-blend-mode: screen; opacity: 0.08; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body::before { mix-blend-mode: screen; opacity: 0.08; } }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--rubric); }
+h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1.12; }
+p { margin: 0 0 0.85em; }
+:focus-visible { outline: 2px solid var(--rubric); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 90; background: var(--ink); color: var(--paper); padding: 10px 14px; }
+.skip:focus { left: 8px; top: 8px; }
+.kicker { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.5rem; font-variant-numeric: lining-nums; }
+.pencil { font-family: var(--hand); color: var(--pencil); font-size: 1.45rem; line-height: 1.05; }
+
+/* The running head */
+.head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: 54px; padding: 0 var(--gutter); border-bottom: 1px solid var(--rule-2);
+}
+.brand { font: 400 clamp(0.88rem, 4.1vw, 1.08rem)/1 var(--fat); text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; }
+.head nav { display: flex; align-items: center; gap: 2px; }
+.head nav a { padding: 10px 8px; text-decoration: none; font-style: italic; }
+@media (max-width: 420px) { .head { padding: 0 6px 0 16px; gap: 4px; } .head nav a { padding: 10px 4px; font-size: 0.95rem; } .head .mode { width: 36px; } }
+.mode { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 40px; height: 40px; cursor: pointer; border-radius: 50%; font-size: 1.15rem; }
+.mode:focus-visible { outline: 2px solid var(--rubric); }
+@media (any-pointer: coarse) { .head { margin-right: calc(-1 * var(--ti-pad)); } }
+
+/* The thumb index (assets/thumb-index.css), set as the Deep Learning book sets it: 14 px tabs, and flags in the
+   book's italic with the course number in red. */
+:root { --ti-paint: 14px; --ti-top: 64px; }
+.thumb-index a::before { border-radius: 3px 0 0 3px; box-shadow: inset -5px 0 6px -5px rgba(0, 0, 0, 0.4); }
+.thumb-index a:hover::before, .thumb-index a[aria-current]::before, .thumb-index a.is-on::before { transform: scaleX(1.6); }
+.thumb-index a:focus-visible { outline-color: var(--rubric); }
+.thumb-flag { font: italic 400 0.95rem/1.2 var(--serif); font-variation-settings: normal; padding: 6px 11px 7px; border-radius: 2px; }
+.thumb-flag .flag-no { font-style: normal; font-weight: 400; font-variant-numeric: lining-nums; color: #ff7a52; }
+:root[data-theme="dark"] .thumb-flag .flag-no { color: #b8321a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thumb-flag .flag-no { color: #b8321a; } }
+.thumb-flag.is-scrub { font-size: 1.1rem; }
+.thumb-flag.is-scrub .flag-no { font-size: 1.1rem; }
+@media (any-pointer: coarse) { .thumb-index a::before { border-radius: 3px; box-shadow: none; } }
+
+/* The title page */
+.title-page { max-width: 46rem; margin: 0 auto; padding: clamp(36px, 7vh, 84px) var(--gutter) 8px; text-align: center; }
+.title-page .t { font: 400 clamp(2rem, 8.4vw, 4.4rem)/1.02 var(--fat); color: var(--rubric); margin: 0.2em 0 0.3em; text-wrap: balance; }
+.title-page .sub { font-style: italic; font-size: 1.15rem; margin: 0 auto 1rem; max-width: 30rem; text-wrap: balance; }
+.title-page .by { font-size: 1.05rem; margin: 0; }
+.title-page .rule { width: 7rem; height: 0; border-top: 3px double var(--rule-2); margin: 1.5rem auto 2rem; }
+.tally { font-style: italic; color: var(--ink-2); margin: 1.1rem 0 0.6rem; text-wrap: balance; }
+.how { max-width: 28rem; margin: 0 auto; text-wrap: balance; }
+/* On a wide screen the title stands beside the shelf. */
+@media (min-width: 960px) {
+  .title-page { max-width: var(--wide); display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem); grid-template-areas: "text shelf" "foot shelf"; column-gap: clamp(32px, 5vw, 80px); align-items: end; text-align: left; padding-top: clamp(40px, 8vh, 88px); }
+  .tp-text { grid-area: text; }
+  .tp-foot { grid-area: foot; align-self: start; }
+  .shelf-wrap { grid-area: shelf; width: 100%; }
+  .title-page .t { font-size: clamp(3rem, 5.4vw, 4.6rem); }
+  .title-page .sub { margin-left: 0; }
+  .title-page .rule { margin: 1.4rem 0 0; }
+  .tally { margin-top: 1.4rem; }
+  .how { margin: 0; }
+}
+
+/* The shelf: each book stands with its spine out, printed as its own book is printed, as thick as its number of
+   studies (eight units, and one more for each study), with a band of its studies' inks at the head. A spine goes to
+   its course below. */
+.shelf-wrap { width: min(100%, calc(var(--units, 30) * 0.7rem + 3rem)); margin: 0 auto; }
+.shelf { list-style: none; margin: 0; padding: 0 0.75rem; display: flex; align-items: flex-end; gap: 5px; height: clamp(250px, 70vw, 330px); }
+@media (min-width: 960px) { .shelf { height: clamp(300px, 46vh, 380px); } }
+.shelf li { flex: var(--u, 8) 1 0; min-width: 44px; height: var(--h, 100%); display: flex; }
+.plank { height: 12px; background: var(--plank); border-radius: 2px; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 10px 18px -10px rgba(var(--shade), 0.7); }
+.spine {
+  --p: var(--sp-paper); --i: var(--sp-ink); --tt: var(--sp-title); --band: var(--sp-band);
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 0 0 12px; text-decoration: none; color: var(--i); background: var(--p);
+  border: 1px solid rgba(var(--shade), 0.35); border-bottom: 0; border-radius: 3px 3px 1px 1px;
+  /* the spine's round: lighter at the middle, darker at the joints */
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.08) 28%, rgba(255, 255, 255, 0.1) 46%, rgba(0, 0, 0, 0.05) 74%, rgba(0, 0, 0, 0.2));
+  box-shadow: 0 -1px 0 rgba(var(--shade), 0.15), 3px 0 6px -4px rgba(var(--shade), 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+:root[data-theme="dark"] .spine { --p: var(--sp-paper-n); --i: var(--sp-ink-n); --tt: var(--sp-title-n); --band: var(--sp-band-n); border-color: rgba(255, 255, 255, 0.12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spine { --p: var(--sp-paper-n); --i: var(--sp-ink-n); --tt: var(--sp-title-n); --band: var(--sp-band-n); border-color: rgba(255, 255, 255, 0.12); } }
+.spine:hover, .spine:focus-visible { transform: translateY(-10px); color: var(--i); box-shadow: 0 -1px 0 rgba(var(--shade), 0.15), 3px 8px 14px -6px rgba(var(--shade), 0.55); }
+.spine:focus-visible { outline: 2px solid var(--rubric); outline-offset: 3px; }
+.sp-band { align-self: stretch; height: 18px; margin: 14px 0 0; background: var(--band); box-shadow: 0 3px 0 -1.5px var(--p), 0 4px 0 -1.5px var(--i), 0 -3px 0 -1.5px var(--p), 0 -4px 0 -1.5px var(--i); }
+/* The title runs down the spine; hub.js sets the largest size that fits (no larger than --sp-max). */
+.sp-title { --sp-max: 26; flex: 1; min-height: 0; align-self: stretch; display: flex; align-items: center; justify-content: center; margin: 14px 5px 10px; overflow: hidden; }
+.sp-t { writing-mode: vertical-rl; text-orientation: mixed; max-height: 100%; color: var(--tt); font: 400 0.9rem/1.02 var(--fat); text-align: center; text-wrap: balance; }
+.sp-foot { font: 400 0.66rem/1.1 var(--serif); letter-spacing: 0.06em; font-variant-numeric: lining-nums; text-align: center; padding: 0 4px; border-top: 1px solid currentColor; padding-top: 6px; max-width: 100%; }
+/* each book's face, as its title page sets it */
+.spine.face-monograph .sp-t, .book.face-monograph .b-title { font-family: "Monograph Display", Georgia, serif; font-weight: 700; letter-spacing: 0.01em; }
+.spine.face-monograph .sp-title { --sp-max: 30; }
+.spine.face-specimen .sp-t, .book.face-specimen .b-title { font-family: "Specimen Display", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "opsz" 96; }
+.spine.face-specimen .sp-title { --sp-max: 44; }
+.spine.face-specimen .sp-t { line-height: 0.94; }
+.spine.face-plain .sp-t, .book.face-plain .b-title { font-family: var(--serif); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .spine { transition: none; } .spine:hover, .spine:focus-visible { transform: none; } }
+
+/* The courses: one entry each, its heading and book beside its studies on a wide screen */
+.courses { max-width: var(--wide); margin: 2.4rem auto 0; padding: 0 var(--gutter); }
+.courses > h2 { font: 400 1.6rem/1 var(--fat); text-align: center; margin: 0 0 0.4rem; }
+.course { padding: 2.2rem 0 0.4rem; border-top: 3px double var(--rule-2); margin-top: 1.6rem; }
+.courses > h2 + .course { margin-top: 1.2rem; }
+.course h3 { font: 400 clamp(1.8rem, 7vw, 2.5rem)/1.06 var(--fat); margin: 0.1rem 0 0.6rem; text-wrap: balance; }
+.covered { margin: 0 0 1.1rem; max-width: var(--measure); }
+.book {
+  --p: var(--sp-paper); --tt: var(--sp-title); --band: var(--sp-band);
+  display: flex; align-items: stretch; gap: 14px; padding: 12px 16px 12px 12px; margin: 0 0 0.6rem;
+  text-decoration: none; background: var(--paper-2); border: 1px solid var(--rule-2); max-width: 26rem;
+  transition: border-color 0.15s ease;
+}
+:root[data-theme="dark"] .book { --p: var(--sp-paper-n); --tt: var(--sp-title-n); --band: var(--sp-band-n); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .book { --p: var(--sp-paper-n); --tt: var(--sp-title-n); --band: var(--sp-band-n); } }
+.book:hover { border-color: var(--rubric); color: inherit; }
+.b-spine { flex: 0 0 18px; min-height: 64px; background: var(--band) top / 100% 10px no-repeat, var(--p); border: 1px solid rgba(var(--shade), 0.35); border-radius: 2px; background-position: 0 8px, 0 0; }
+.b-text { display: grid; align-content: center; gap: 4px; }
+.b-title { font: 400 1.2rem/1.12 var(--fat); color: var(--ink); }
+.book.face-specimen .b-title { font-size: 1.3rem; }
+.b-open { font-style: italic; color: var(--ink-2); font-size: 0.95rem; }
+.book:hover .b-open { color: var(--rubric); }
+.more { display: flex; flex-wrap: wrap; gap: 0 18px; font-style: italic; font-size: 0.95rem; margin: 0; }
+.more a { padding: 8px 0; }
+.studies { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.studies li a { --num: var(--n); display: grid; grid-template-columns: 2.6rem 1fr; gap: 0 10px; padding: 12px 0 13px; text-decoration: none; border-bottom: 1px solid var(--rule); }
+:root[data-theme="dark"] .studies li a { --num: var(--n-night); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .studies li a { --num: var(--n-night); } }
+.studies .no { font-variant: small-caps; font-variant-numeric: lining-nums; color: var(--num); font-size: 1.1rem; line-height: 1.3; }
+.studies .name { font-size: 1.12rem; line-height: 1.3; }
+.studies .sum { grid-column: 2; color: var(--ink-2); font-size: 0.92rem; line-height: 1.45; margin-top: 3px; }
+.studies li a:hover .name { color: var(--rubric); }
+@media (min-width: 960px) {
+  .course { display: grid; grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 56px); align-items: start; }
+  .c-head { position: sticky; top: 72px; }
+  .studies { margin-top: 0.4rem; }
+}
+
+/* The foot */
+.foot { margin: 64px var(--gutter) 0; padding: 22px 0 32px; border-top: 3px double var(--rule-2); }
+.foot-inner { display: grid; gap: 16px; max-width: 64rem; margin: 0 auto; }
+.foot-title { font: 400 1.3rem/1 var(--fat); margin: 0; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-style: italic; }
+.foot nav a { text-decoration: none; padding: 6px 0; }
+.foot .fine { margin: 0; font-size: 0.86rem; color: var(--ink-2); }
+
+/* Ryan's credit row (from constitutions/templates/site-footer), in the book's inks */
+.site-credit { --credit-ink: var(--ink); --credit-muted: var(--ink-2); --credit-line: var(--rule-2); --credit-accent: var(--rubric); --credit-heart: var(--rubric); --credit-hover: rgba(var(--shade), 0.08); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.site-credit-made { margin: 0; color: var(--credit-ink); font-weight: 700; }
+.site-credit-made a { color: inherit; text-decoration: underline; text-decoration-color: var(--credit-accent); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.site-credit-social { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.site-credit-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: var(--credit-muted); transition: color 0.15s ease, background-color 0.15s ease; }
+.site-credit-social a:hover { color: var(--credit-ink); background: var(--credit-hover); }
+.site-credit-social svg { width: 19px; height: 19px; }
+.site-credit-sponsor { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; min-height: 40px; padding: 0 14px; border: 1px solid var(--credit-line); border-radius: 999px; color: var(--credit-ink); font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.site-credit-sponsor svg { width: 17px; height: 17px; color: var(--credit-heart); }
+.site-credit-sponsor:hover { border-color: var(--credit-muted); background: var(--credit-hover); }
+.site-credit a:focus-visible { outline: 2px solid var(--credit-accent); outline-offset: 2px; }
+@media (max-width: 720px) { .site-credit-sponsor { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .site-credit a { transition: none; } }
+
+/* Turning the page, as the Deep Learning book turns it: going into a book, this page turns over about the spine on
+   the left; coming back from a book, it turns back into place. The running head and the thumb index stay put.
+   Browsers without cross-document view transitions just go to the page. */
+@view-transition { navigation: auto; }
+.head { view-transition-name: running-head; }
+.thumb-index { view-transition-name: thumb-index; }
+::view-transition-group(root) { animation-duration: 0.56s; }
+::view-transition-image-pair(root) { isolation: isolate; perspective: 2200px; }
+html:active-view-transition-type(forward)::view-transition-old(root) { z-index: 2; transform-origin: 0 50%; animation: leaf-over 0.56s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+html:active-view-transition-type(forward)::view-transition-new(root) { z-index: 1; animation: leaf-under 0.56s ease-out both; }
+html:active-view-transition-type(back)::view-transition-new(root) { z-index: 2; transform-origin: 0 50%; animation: leaf-back 0.56s cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+html:active-view-transition-type(back)::view-transition-old(root) { z-index: 1; animation: leaf-under-back 0.56s ease-in both; }
+@keyframes leaf-over {
+  0% { transform: rotateY(0deg); filter: brightness(1); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+  45% { filter: brightness(0.93); box-shadow: 30px 0 60px rgba(0, 0, 0, 0.28); }
+  100% { transform: rotateY(-92deg); filter: brightness(0.7); box-shadow: 40px 0 80px rgba(0, 0, 0, 0.12); }
+}
+@keyframes leaf-under { 0% { filter: brightness(0.82); } 100% { filter: brightness(1); } }
+@keyframes leaf-back {
+  0% { transform: rotateY(-92deg); filter: brightness(0.7); box-shadow: 40px 0 80px rgba(0, 0, 0, 0.12); }
+  55% { filter: brightness(0.93); box-shadow: 30px 0 60px rgba(0, 0, 0, 0.28); }
+  100% { transform: rotateY(0deg); filter: brightness(1); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+}
+@keyframes leaf-under-back { 0% { filter: brightness(1); } 100% { filter: brightness(0.82); } }
+::view-transition-old(running-head), ::view-transition-new(running-head), ::view-transition-old(thumb-index), ::view-transition-new(thumb-index) { animation-duration: 0.2s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
