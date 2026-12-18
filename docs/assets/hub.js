@@ -7,7 +7,8 @@
   function stored() { try { var v = localStorage.getItem(KEY); return v === null ? mem : v; } catch (e) { return mem; } }
   function store(v) { mem = v; try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
   function apply(v) { if (v) root.setAttribute("data-theme", v); else root.removeAttribute("data-theme"); }
-  apply(stored());
+  // at load, only a stored choice is applied: a printing the host page already set stays
+  if (stored()) apply(stored());
 
   // Turning the page. This page stands before every book (its leaf is -1): leaving it for a book records that,
   // so a book that turns by leaf (Deep Learning) turns forward; a book that turns by address turns or cuts by
