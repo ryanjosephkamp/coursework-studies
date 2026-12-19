@@ -15,22 +15,23 @@ repository; this page links them.
 Python 3.11 or newer, with nothing to install.
 
 ```sh
-python3 build.py                 # writes docs/, which GitHub Pages serves
-python3 tools/check_links.py     # every link on the page answers
+python3 build.py                              # writes docs/, which GitHub Pages serves
+python3 tools/check_links.py docs/index.html  # every link on the page answers
 python3 -m http.server -d docs 8862
 ```
 
-`build.py` checks `courses.toml` before it writes anything: the fields each course needs, its id, its season, its
-colors, and the contrast of each ink on the page's paper (tabs at 3:1, spine titles at 4.5:1).
+`build.py` checks `shelf.toml` before it writes anything: the fields each book needs, its id, its season, its colors,
+and the contrast of each color where it is read (tabs at 3:1, spine lettering and study numerals at 4.5:1).
 
 ## Add a course
 
-One entry in `courses.toml`:
+One entry in `shelf.toml`:
 
-1. Copy a `[[courses]]` block and fill in the course: `id` (the page anchor), `code`, `name`, `season` ("Fall 2026"),
-   `covered`, `book`, `book_url`, `repo_url`, `post_url`, and the tab's `ink` and `ink_night`.
-2. Set the spine under `[courses.spine]`: `face` (`science-book`, `monograph`, `specimen`, or `plain`) and the
-   book's own `paper`, `ink`, and `title` colors, by day and by night (`*_night`).
+1. Copy a `[[books]]` block and fill in the course: `title`, `code`, `season` ("Fall 2026"), `about`, `book` (the
+   book's own title), `link`, `repo_url`, `post_url`, and `face` (`science-book`, `monograph`, `specimen`, or
+   `plain`).
+2. For the `printings` palette, give the book's own colors under `[books.printing]`: its spine's `paper`, `ink`, and
+   `title`, and its `tab`, each by day and by night (`*_night`).
 3. Print the studies from the book's contents page and paste them under the entry:
 
    ```sh
@@ -40,20 +41,31 @@ One entry in `courses.toml`:
 4. Run `python3 build.py`. Courses are listed by season, wherever their entry sits in the file, and the shelf, the
    thumb index, and the count under the shelf follow.
 
+## Another shelf
+
+The same kit makes a shelf for another school's course books or for independent study: `tools/new_shelf.py` copies
+it into a new folder with a starter `shelf.toml`. `GUIDE.md` walks through it, and `palettes.toml` holds the spine
+palettes (`build.py --palettes all` builds a copy with a switch between them).
+
 ## What's where
 
 | File | What it does |
 |---|---|
-| `courses.toml` | Everything the page says: the title page's words and one entry per course |
-| `build.py` | Checks `courses.toml` and writes `docs/index.html` with its assets |
-| `assets/hub.css` | The look: tokens, type, the shelf, the course entries, the footer, the page turn |
+| `shelf.toml` | Everything this page says: the title page's words, the palette, and one entry per course |
+| `palettes.toml` | The spine palettes a shelf can pick |
+| `build.py` | Checks `shelf.toml` and its palette and writes `docs/index.html` with its assets |
+| `assets/hub.css` | The look: tokens, type, the shelf, the entries, the footer, the page turn |
+| `assets/palettes.css` | The cloth texture, for palettes that use it |
 | `assets/hub.js` | The day and night printing, the page turn into and out of a book, and fitting each spine's title |
 | `assets/thumb-index.css`, `assets/thumb-index.js` | The thumb index down the right edge, one tab per course |
 | `assets/credit.html` | The footer's credit row |
 | `assets/fonts/` | Old Standard TT, Gravitas One, Reenie Beanie, CMU Serif Extra, and Bricolage Grotesque (a Latin subset), each with its license |
-| `tools/book_contents.py` | Prints a book's studies as `courses.toml` entries |
+| `starter/` | The starting `shelf.toml` for a new shelf, one per kind |
+| `tools/new_shelf.py` | Starts a new shelf from the kit |
+| `tools/book_contents.py` | Prints a book's studies as `shelf.toml` entries |
 | `tools/check_links.py` | Checks every link on the built page |
-| `DESIGN.md` | The design: what each part is and why, and how to reuse it |
+| `GUIDE.md` | Starting a new shelf, step by step |
+| `DESIGN.md` | The design: what each part is and why |
 
 ## License
 

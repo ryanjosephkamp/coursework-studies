@@ -1,0 +1,46 @@
+# A shelf of course books from one school. Replace every value that says FILL (the build stops until none is
+# left), add one [[books]] entry per course, and run `python3 build.py`. Fields marked "optional" can be left out.
+
+# The title page
+title = "Coursework Studies"
+subtitle = "Course books from my graduate courses, each study revised and extended"  # optional
+institution = "FILL: the school's name, the title page's top line"                     # optional
+author = "Ryan Kamp"
+# one sentence for search results and link previews
+description = "FILL: Ryan Kamp's course books from his graduate courses at the school: each course, its book, and its studies."
+
+# Where it lives
+site_url = "https://ryanjosephkamp.github.io/FILL-the-repository-name/"
+repo_url = ""        # the shelf's own repository, linked in the footer once it exists (empty: no link)
+preview = true       # true writes noindex, nofollow; false once the shelf is announced
+
+# How it looks: a palette from palettes.toml (bookcloth, matched-set, paper-and-ink, or printings)
+palette = "bookcloth"
+
+# Optional, with the defaults for course books:
+# how_to = "Tap a spine to find its course. The tabs on the right go from course to course, and each book opens on its own contents."
+# fine = "Each course book is its own site and repository; its footer gives its license, and each study credits its data."
+# order = "season"   # oldest first, books without a season last; "file" keeps this file's order
+
+# One entry per course. Copy the block for the next one.
+[[books]]
+title = "FILL: the course's name"                     # on the spine and over its entry
+code = "FILL: the course number, like CS 6073"         # optional: the spine's foot and the entry's top line
+season = "Fall 2027"                                   # optional: "Fall 2027" or "2027"
+link = "https://ryanjosephkamp.github.io/FILL-the-book/"   # the book's address, ending in /
+about = "FILL: one line on what the course covered"     # optional
+# book = "Deep Learning Studies"     # optional: the book's own title on its card, if it isn't the course's name
+# words = "Deep Learning"            # optional: what the spine says, if not the title
+# face = "science-book"              # optional: the spine's lettering: science-book, monograph, specimen, or plain
+# color = "#5a2a27"                  # optional: this book's spine color, in place of the palette's
+# repo_url = "https://github.com/ryanjosephkamp/FILL"            # optional: "The code on GitHub"
+# post_url = "https://ryanjosephkamp.github.io/blog/articles/FILL/"  # optional: "The short version on the blog"
+
+  # Optional: the book's studies, listed under its entry. For a course book,
+  # `python3 tools/book_contents.py <the book's address>` prints these blocks from its contents page.
+  # [[books.studies]]
+  # numeral = "I"
+  # title = "The study's title"
+  # subtitle = "its subtitle"        # optional
+  # summary = "One or two sentences."
+  # path = "the-study-page/"         # the study's page, under the book's address

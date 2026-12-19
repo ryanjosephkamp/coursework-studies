@@ -1,10 +1,12 @@
-"""Print a course's studies, read from its course book's title page, as TOML for courses.toml.
+"""Print a book's studies, read from its title page, as TOML for shelf.toml.
 
     python3 tools/book_contents.py https://ryanjosephkamp.github.io/deep-learning-studies/
 
 Reads the book's contents list (each study's numeral, title, subtitle, summary, and page) and its thumb
-index (each study's day and night ink), and prints one [[courses.studies]] block per study, ready to paste
-under the course's [[courses]] entry. Fetches only the page named; writes nothing.
+index (each study's day and night ink), and prints one [[books.studies]] block per study, ready to paste
+under the book's [[books]] entry. Works on books whose title page lists its studies in a section.contents, as
+the course books do; for any other book, write the studies by hand or leave them out. Fetches only the page named;
+writes nothing.
 """
 import sys
 import urllib.request
@@ -89,7 +91,7 @@ def main():
         day, night = p.inks.get(s["href"], ("", ""))
         path = s["href"][: -len("index.html")] if s["href"].endswith("index.html") else s["href"]
         print()
-        print("  [[courses.studies]]")
+        print("  [[books.studies]]")
         print(f"  numeral = {q(s['no'].rstrip('.'))}")
         print(f"  title = {q(title)}")
         if sub:

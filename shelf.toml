@@ -1,48 +1,44 @@
-# The front door to Ryan Kamp's course books: one entry per course.
-#
-# To add a course, add one [[courses]] entry (copy one below). tools/book_contents.py prints its
-# [[courses.studies]] blocks from the book's own contents page. Then run `python3 build.py`.
-# Courses are listed by season, oldest first, wherever their entry sits in this file.
+# My coursework shelf at the University of Cincinnati: the page's words, its palette, and one [[books]] entry per
+# course. Every field is explained in starter/shelf.toml. Build with `python3 build.py`.
 
 title = "Coursework Studies"
 subtitle = "Course books from my graduate courses, each study revised and extended"
-school = "University of Cincinnati"
+institution = "University of Cincinnati"
 author = "Ryan Kamp"
 description = "Ryan Kamp's course books from his graduate courses at the University of Cincinnati: each course, its book, and its studies."
 how_to = "Tap a spine to find its course. The tabs on the right go from course to course, and each book opens on its own contents."
 site_url = "https://ryanjosephkamp.github.io/coursework-studies/"
-# the hub's own repository, linked in the footer once it exists (empty: no link)
 repo_url = "https://github.com/ryanjosephkamp/coursework-studies"
-# true writes noindex, nofollow on the page; false when the hub is announced
+# true writes noindex, nofollow on the page; false once the shelf is announced
 preview = false
+# the spines' colors, from palettes.toml
+palette = "printings"
 
-[[courses]]
+[[books]]
 id = "deep-learning"
+title = "Deep Learning"
 code = "CS 6073"
-name = "Deep Learning"
 season = "Fall 2025"
-covered = "The course's final project: a network trained to recognize faces, then measured with part of the face covered."
+about = "The course's final project: a network trained to recognize faces, then measured with part of the face covered."
 book = "Deep Learning Studies"
-book_url = "https://ryanjosephkamp.github.io/deep-learning-studies/"
+link = "https://ryanjosephkamp.github.io/deep-learning-studies/"
 repo_url = "https://github.com/ryanjosephkamp/deep-learning-studies"
 post_url = "https://ryanjosephkamp.github.io/blog/articles/deep-learning-studies/"
-# the course's tab in the thumb index, by day and by night
-ink = "#c0532e"
-ink_night = "#ff7a52"
+face = "science-book"
 
-  # the book's spine on the shelf, in the book's own printing: face is science-book (Gravitas One),
-  # monograph (CMU Serif Extra), specimen (Bricolage Grotesque), or plain (the hub's own serif);
-  # words (optional) is what the spine says, the course's name if left out
-  [courses.spine]
-  face = "science-book"
+  # the book as its own site prints it, for the "printings" palette: the spine's paper, rules, and title, and
+  # the book's tab in the thumb index, each by day and by night
+  [books.printing]
   paper = "#f2ebdc"
   paper_night = "#121417"
   ink = "#1b1714"
   ink_night = "#ece5d6"
   title = "#b8321a"
   title_night = "#ff7a52"
+  tab = "#c0532e"
+  tab_night = "#ff7a52"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "I"
   title = "Seeing through the mask"
   summary = "Face identification with part of the face covered: what the course project measured, and what a cleaner experiment shows."
@@ -50,33 +46,31 @@ ink_night = "#ff7a52"
   ink = "#c0532e"
   ink_night = "#c0532e"
 
-[[courses]]
+[[books]]
 id = "advanced-ml"
+title = "Advanced Machine Learning"
 code = "CS 7063"
-name = "Advanced Machine Learning"
 season = "Spring 2026"
-covered = "Four assignments in classical machine learning: kernel classifiers, Hopfield memory, random projections before a support vector machine, and features for EEG signals."
+about = "Four assignments in classical machine learning: kernel classifiers, Hopfield memory, random projections before a support vector machine, and features for EEG signals."
 book = "Advanced Machine Learning Studies"
-book_url = "https://ryanjosephkamp.github.io/advanced-ml-studies/"
+link = "https://ryanjosephkamp.github.io/advanced-ml-studies/"
 repo_url = "https://github.com/ryanjosephkamp/advanced-ml-studies"
 post_url = "https://ryanjosephkamp.github.io/blog/articles/advanced-ml-studies/"
-# the course's tab in the thumb index, by day and by night
-ink = "#2645a8"
-ink_night = "#f0d47a"
+face = "monograph"
 
-  # the book's spine on the shelf, in the book's own printing: face is science-book (Gravitas One),
-  # monograph (CMU Serif Extra), specimen (Bricolage Grotesque), or plain (the hub's own serif);
-  # words (optional) is what the spine says, the course's name if left out
-  [courses.spine]
-  face = "monograph"
+  # the book as its own site prints it, for the "printings" palette: the spine's paper, rules, and title, and
+  # the book's tab in the thumb index, each by day and by night
+  [books.printing]
   paper = "#f3f4ef"
   paper_night = "#18231f"
   ink = "#131a2b"
   ink_night = "#e8ebe2"
   title = "#131a2b"
   title_night = "#e8ebe2"
+  tab = "#2645a8"
+  tab_night = "#f0d47a"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "I"
   title = "Eyeing the Iris"
   subtitle = "four kernels, four problems"
@@ -85,7 +79,7 @@ ink_night = "#f0d47a"
   ink = "#5b3fa0"
   ink_night = "#c9b8ff"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "II"
   title = "Alphabet amnesia"
   subtitle = "why a Hopfield network forgets its letters"
@@ -94,7 +88,7 @@ ink_night = "#f0d47a"
   ink = "#a8561c"
   ink_night = "#ffbf8a"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "III"
   title = "Shape-shifting"
   subtitle = "geometry preservation with sparse random projections"
@@ -103,7 +97,7 @@ ink_night = "#f0d47a"
   ink = "#12756a"
   ink_night = "#86e3d3"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "IV"
   title = "EMD for EEG"
   summary = "Empirical mode decomposition against plain band power on three EEG data sets: a corrected baseline, the features compared, and what the original split hid."
@@ -111,33 +105,31 @@ ink_night = "#f0d47a"
   ink = "#a3283a"
   ink_night = "#ff9aa6"
 
-[[courses]]
+[[books]]
 id = "generative-ai"
+title = "Generative AI"
 code = "CS 6078"
-name = "Generative AI"
 season = "Spring 2026"
-covered = "Twelve studies from the course's assignments: autoencoders and VAEs, diffusion and Stable Diffusion, text-to-audio and speech, CLIP and IP-Adapter, a small GPT, and retrieval-augmented generation."
+about = "Twelve studies from the course's assignments: autoencoders and VAEs, diffusion and Stable Diffusion, text-to-audio and speech, CLIP and IP-Adapter, a small GPT, and retrieval-augmented generation."
 book = "Generative AI Studies"
-book_url = "https://ryanjosephkamp.github.io/generative-ai-studies/"
+link = "https://ryanjosephkamp.github.io/generative-ai-studies/"
 repo_url = "https://github.com/ryanjosephkamp/generative-ai-studies"
 post_url = "https://ryanjosephkamp.github.io/blog/articles/generative-ai-studies/"
-# the course's tab in the thumb index, by day and by night
-ink = "#285cc2"
-ink_night = "#9bbeff"
+face = "specimen"
 
-  # the book's spine on the shelf, in the book's own printing: face is science-book (Gravitas One),
-  # monograph (CMU Serif Extra), specimen (Bricolage Grotesque), or plain (the hub's own serif);
-  # words (optional) is what the spine says, the course's name if left out
-  [courses.spine]
-  face = "specimen"
+  # the book as its own site prints it, for the "printings" palette: the spine's paper, rules, and title, and
+  # the book's tab in the thumb index, each by day and by night
+  [books.printing]
   paper = "#f6f6f2"
   paper_night = "#121211"
   ink = "#121211"
   ink_night = "#f6f6f2"
   title = "#121211"
   title_night = "#f6f6f2"
+  tab = "#285cc2"
+  tab_night = "#9bbeff"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "I"
   title = "Squeezing digits"
   subtitle = "what changes a convolutional autoencoder"
@@ -146,7 +138,7 @@ ink_night = "#9bbeff"
   ink = "#285cc2"
   ink_night = "#9bbeff"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "II"
   title = "Teaching an autoencoder to be an image filter"
   summary = "A small autoencoder trained to output a filtered digit instead of the original, for seven image filters: where it beats baselines that use no trained model, and why the hardest filter depends on the measure."
@@ -154,7 +146,7 @@ ink_night = "#9bbeff"
   ink = "#006c93"
   ink_night = "#60cbff"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "III"
   title = "Skip the skips"
   subtitle = "what really separates a small UNet from an autoencoder"
@@ -163,7 +155,7 @@ ink_night = "#9bbeff"
   ink = "#06717a"
   ink_night = "#2ad5e5"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "IV"
   title = "Chasing noise"
   subtitle = "ten extra epochs of a butterfly diffusion model"
@@ -172,7 +164,7 @@ ink_night = "#9bbeff"
   ink = "#007463"
   ink_night = "#43d9be"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "V"
   title = "Steps, guidance, and spacing"
   subtitle = "what changes a Stable Diffusion image"
@@ -181,7 +173,7 @@ ink_night = "#9bbeff"
   ink = "#02782e"
   ink_night = "#80d58d"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "VI"
   title = "Beyond the prompt"
   subtitle = "five ways to steer Stable Diffusion, and a blend that swapped the subject"
@@ -190,7 +182,7 @@ ink_night = "#9bbeff"
   ink = "#5e6b01"
   ink_night = "#b6c963"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "VII"
   title = "Noisy knobs"
   subtitle = "three text-to-audio pipelines, three seeds, and a fix to MusicLDM"
@@ -199,7 +191,7 @@ ink_night = "#9bbeff"
   ink = "#7e5e01"
   ink_night = "#e4b750"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "VIII"
   title = "Lost in transcription"
   subtitle = "ASR quirks on banking requests, and TTS controls"
@@ -208,7 +200,7 @@ ink_night = "#9bbeff"
   ink = "#944f04"
   ink_night = "#fca864"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "IX"
   title = "Lost in the logits"
   subtitle = "re-evaluating CLIP on specific vs. general captions"
@@ -217,7 +209,7 @@ ink_night = "#9bbeff"
   ink = "#af2d18"
   ink_night = "#fea28f"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "X"
   title = "Tuning sight and sound"
   subtitle = "IP-Adapter settings on SDXL and Bark text-to-speech"
@@ -226,7 +218,7 @@ ink_night = "#9bbeff"
   ink = "#ad2751"
   ink_night = "#ff9daf"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "XI"
   title = "Walking a tightrope"
   subtitle = "hyperparameter sensitivity of a small GPT on held-out text"
@@ -235,7 +227,7 @@ ink_night = "#9bbeff"
   ink = "#9e3081"
   ink_night = "#f59cd8"
 
-  [[courses.studies]]
+  [[books.studies]]
   numeral = "XII"
   title = "Rags, revisited"
   subtitle = "chunking and retrieval in a small RAG pipeline"

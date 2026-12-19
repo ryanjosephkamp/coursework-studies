@@ -7,7 +7,8 @@ book in one ink and a red second ink, so it reads as one of the family; what mak
 title page, where every book stands with its spine out in its own printing. A reader sees at once how many books there
 are, which is which, and how much each holds, then takes one down.
 
-Everything the page says comes from `courses.toml`, and the build checks it, so a new course is one entry.
+Everything the page says comes from `shelf.toml`, and the build checks it, so a new course is one entry. The same
+kit builds other shelves (`GUIDE.md`): another school's course books, or independent study.
 
 ## Where the look comes from
 
@@ -44,18 +45,19 @@ unmodified) and Bricolage Grotesque (the Generative AI book's display face, cut 
 
 ## The shelf
 
-`build.py` writes one `li > a.spine` per course, oldest first; `hub.css` "The shelf" sets them.
+`build.py` writes one `li > a.spine` per book, oldest first; `hub.css` "The shelf" sets them.
 
-- **Printing:** each spine takes its book's paper, ink, and title color, by day and by night, from `[courses.spine]`,
-  and its title face from `face`: `science-book` (Gravitas One), `monograph` (CMU Serif Extra), `specimen`
+- **Color:** from the shelf's palette (next section), as CSS custom properties the build writes on each spine:
+  `--sp-paper`, `--sp-ink` (rules and the course number), `--sp-title`, and `--sp-band`, each with a night twin.
+- **Face:** the title's lettering, from the book's `face`: `science-book` (Gravitas One), `monograph` (CMU Serif Extra), `specimen`
   (Bricolage Grotesque 800), or `plain` (Old Standard bold) for a book with a face of its own not yet loaded here.
 - **Thickness:** eight units and one more per study (`--u` on the `li`, a flex grow), so the Generative AI book with
   twelve studies is the thickest. The shelf's width grows with the total (`--units`) up to its column.
 - **Height:** a repeating set (100, 92, 96, 89, 98%) so the books don't stand in a line; `height` in
-  `[courses.spine]` overrides one.
-- **Headband:** a band of the book's study inks, one stripe per study in the ink its thumb index gives that study,
-  between two thin rules.
-- **Words:** the course's name, or `words` in `[courses.spine]`. `hub.js` `fitSpines()` sets the largest size that
+  the book's entry overrides one.
+- **Headband:** a band at the head between two thin rules, in the palette's band color (in `printings`, one stripe
+  per study in the ink its own book gives that study).
+- **Words:** the course's name, or `words` in the book's entry. `hub.js` `fitSpines()` sets the largest size that
   fits the spine (up to `--sp-max` for its face) after the fonts load and on resize, so a longer title fits without
   a change. Without the script the title sits at 0.9rem.
 - **Foot:** the course number under a rule.
@@ -64,18 +66,38 @@ unmodified) and Bricolage Grotesque (the Generative AI book's display face, cut 
 
 On a phone the shelf stands under the title, 250 to 330 px tall; from 960 px the title stands left and the shelf right.
 
+## Palettes
+
+`palettes.toml` holds them; `shelf.toml` names one, and `build.py --palette <name>` tries another. Each calm palette
+gives the spines their colors (one per book in shelf order, starting over after the last; a book's own `color` takes
+its place), the lettering, the band, and where the thumb-index tabs and study numerals take their color. The build
+moves a tab or numeral color darker by day or lighter by night until it reads on the page (3:1 for tabs, 4.5:1 for
+numerals), and sets a spine's lettering in ink or paper where the palette's lettering falls below 4.5:1 on a book's
+own color.
+
+| Palette | Spines | Lettering | Band | Tabs | Numerals |
+|---|---|---|---|---|---|
+| `printings` | each book's own printing (`[books.printing]`) | the book's title color | its studies' inks | the book's tab ink | each study's ink |
+| `bookcloth` | oxblood, bottle green, navy, ochre, plum, slate cloth | gilt `#e0c27a` | the cloth, 30% darker | the cloth | the cloth |
+| `matched-set` | one navy cloth `#1f2b3d` | gilt `#e0c27a` | the cloth, 30% darker | the cloth | the rubric |
+| `paper-and-ink` | three paper tones; dark paper by night | ink; paper ink by night | the rubric `#b8321a` | `--ink-2` | the rubric |
+
+The cloth palettes link `assets/palettes.css`: a fine weave under the spine's round, darker joints, and lettering
+pressed into the cloth. `build.py --palettes all` writes a preview with a switch between palettes; it puts every
+palette's colors in a style block keyed by `html[data-palette]` and is never indexed.
+
 ## A course
 
-`section.course#<id>`: the course number and season as a kicker, the course name in Gravitas One, the `covered` line,
+`section.course#<id>`: the course number and season as a kicker, the course name in Gravitas One, the `about` line,
 then the book's card (a small spine with the book's headband, the book's title in its own face, and "Open the book ·
 four studies"), the code and blog links, and the studies. Each study row is the books' contents row: its numeral in
-the study's own ink (by day and by night; the rubric where that ink falls below 3:1 on this paper, which the build
-reports), the title in italic with its subtitle, and the summary. From 960 px the heading and card sit left (sticky)
+the palette's numeral color (in `printings`, the study's own ink, or the rubric where that ink falls below 3:1 on
+this paper, which the build reports), the title in italic with its subtitle, and the summary. From 960 px the heading and card sit left (sticky)
 and the studies right.
 
 ## Thumb index
 
-One tab for the shelf (in `--ink-2`) and one per course in its `ink` and `ink_night`, each marked as the current
+One tab for the shelf (in `--ink-2`) and one per course in the palette's tab color, each marked as the current
 location while its course is on screen (`data-sec`). Flags in Old Standard italic, the course number in red. Touch
 scrub, flags, Escape, and the 56 by 48 px touch targets are the shared piece's.
 
@@ -106,7 +128,8 @@ A skip link to the courses; headings in order (h1 title, h2 "The courses", h3 pe
 
 ## Reusing it for another shelf
 
-The page knows nothing about coursework beyond `courses.toml`'s words. A shelf of other books (audit reports, say)
-is a new `courses.toml` with the same fields: change `title`, `subtitle`, `school`, `description`, `how_to`,
-`site_url`, and the entries. A book with its own face adds a `face` value: one `@font-face` and two rules in
-`hub.css` ("each book's face"), and the name in `FACES` in `build.py`.
+`GUIDE.md`: `tools/new_shelf.py` copies the kit with a starter `shelf.toml`, coursework or independent study. The page
+knows nothing about coursework beyond `shelf.toml`'s words: `[words]` renames what the books are and what's in them,
+`institution`, `code`, `season`, `about`, and the studies are all optional, and books without a season go last. A
+book with its own face adds a `face` value: one `@font-face` and two rules in `hub.css` ("each book's face"), and the
+name in `FACES` in `build.py`.

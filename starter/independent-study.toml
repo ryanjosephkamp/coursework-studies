@@ -1,0 +1,27 @@
+# A shelf of study books outside any course: a book per subject, project, or paper. Replace every value that says
+# FILL (the build stops until none is left), add one [[books]] entry per book, and run `python3 build.py`. Fields
+# marked "optional" can be left out; every field is explained in coursework.toml.
+
+title = "Independent Studies"
+subtitle = "FILL: one line under the title"           # optional
+author = "Ryan Kamp"
+description = "FILL: one sentence for search results and link previews"
+site_url = "https://ryanjosephkamp.github.io/FILL-the-repository-name/"
+repo_url = ""
+preview = true
+palette = "bookcloth"
+
+# What the page calls the books on its shelf (one, many) and what's in them (study, studies). These read
+# "Three subjects, nine studies", "The subjects", and "Tap a spine to find its subject".
+[words]
+one = "subject"
+many = "subjects"
+study = "study"
+studies = "studies"
+
+[[books]]
+title = "FILL: the subject or the book's name"
+season = "2027"                                        # optional: "2027" or "Summer 2027"
+link = "https://ryanjosephkamp.github.io/FILL-the-book/"
+about = "FILL: one line on what the book covers"       # optional
+# code, book, words, face, color, repo_url, post_url, and [[books.studies]] work as in coursework.toml

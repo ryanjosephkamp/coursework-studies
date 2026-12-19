@@ -1,0 +1,55 @@
+# The shelf's palettes. A shelf picks one in shelf.toml (palette = "bookcloth"); `python3 build.py --palette <name>`
+# tries another without editing the file. The build checks every color's contrast before it writes the page.
+#
+# name, about      the palette's name and one line on it, for the preview's switch; short (optional) is its
+#                  label on the switch's button
+# spines           the spines by day, one per book in shelf order, starting over after the last
+# spines_night     the spines by night (left out: the same, since a cloth doesn't change color at night)
+# lettering        the spine's title, its rules, and its code, by day; lettering_night by night (left out: the same)
+# band             the panel at the head of each spine: "shade" (the spine, darker), "rubric" (the page's red), or a
+#                  color
+# tabs             each book's tab in the thumb index: "spine" (the spine's color, made to read on the page) or "ink"
+#                  (the page's second ink)
+# numerals         each study's numeral: "spine" or "rubric"
+# texture          "cloth" gives the spines a woven grain; left out, they are smooth
+#
+# A book's own color (color = "#5a2a27" in its [[books]] entry) takes the place of its spine color here.
+#
+# "printings" is the one palette with no colors here: each book stands in its own printing, from the [books.printing]
+# table in shelf.toml, with a band of its studies' inks at the head.
+
+[printings]
+name = "Each book's printing"
+short = "Printings"
+about = "Every book as its own site prints it, with a band of its studies' colors."
+
+[bookcloth]
+name = "Bookcloth"
+about = "Each book bound in its own dark cloth, oxblood, bottle green, navy, and on, lettered in gilt."
+spines = ["#6b2a26", "#2b4a3a", "#25344f", "#5f4a22", "#4b3247", "#3b4850"]
+lettering = "#e0c27a"
+band = "shade"
+tabs = "spine"
+numerals = "spine"
+texture = "cloth"
+
+[matched-set]
+name = "Matched set"
+about = "One edition: every book in the same navy cloth and gilt; the lettering and the heights tell them apart."
+spines = ["#1f2b3d"]
+lettering = "#e0c27a"
+band = "shade"
+tabs = "spine"
+numerals = "rubric"
+texture = "cloth"
+
+[paper-and-ink]
+name = "Paper and ink"
+about = "The page's own two inks: paper spines, ink lettering, and one red band."
+spines = ["#ebe3d0", "#e3dccb", "#e8e0cf"]
+spines_night = ["#26241f", "#2c2924", "#221f1b"]
+lettering = "#1b1714"
+lettering_night = "#ece5d6"
+band = "rubric"
+tabs = "ink"
+numerals = "rubric"
