@@ -12,7 +12,7 @@ repo_url = "https://github.com/ryanjosephkamp/coursework-studies"
 # true writes noindex, nofollow on the page; false once the shelf is announced
 preview = false
 # the spines' colors, from palettes.toml
-palette = "printings"
+palette = "bookcloth"
 
 [[books]]
 id = "deep-learning"
